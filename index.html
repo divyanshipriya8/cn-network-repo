@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CN - Computer Networks</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial}
+body{background:#EFF6FF}
+.top{text-align:center;padding:30px 16px;background:linear-gradient(135deg,#2563EB,#60A5FA);color:#fff;border-radius:0 0 30px 30px}
+.box{max-width:600px;margin:auto;padding:16px}
+.card{background:#fff;border-radius:16px;padding:22px;margin-bottom:16px;box-shadow:0 3px 12px rgba(0,0,0,.06);text-align:center}
+.layer{background:#EFF6FF;border:1px solid #BFDBFE;border-radius:12px;padding:12px;margin-bottom:8px;cursor:pointer;text-align:left}
+.layer:hover{background:#DBEAFE}
+.layer b{color:#1D4ED8}
+.btn{background:#2563EB;color:#fff;border:none;padding:13px;border-radius:20px;font-weight:bold;width:100%;cursor:pointer;margin-top:10px}
+table{width:100%;border-collapse:collapse;margin-top:12px}
+th{background:#2563EB;color:#fff;padding:10px} td{padding:10px;border-bottom:1px solid #eee;text-align:left}
+</style>
+</head>
+<body>
+<div class="top"><h1>🌐 CN - Computer Networks</h1><p>OSI Model + TCP vs UDP</p></div>
+<div class="box">
+<div class="card"><h2>OSI Model - 7 Layers</h2><p>Click any layer to see details</p><br>
+<div id="osiList"></div>
+<p id="osiDetail" style="font-weight:bold;color:#1D4ED8;margin-top:10px;">Click a layer above 👆</p>
+</div>
+<div class="card"><h2>TCP vs UDP</h2>
+<table><tr><th>Feature</th><th>TCP</th><th>UDP</th></tr>
+<tr><td>Reliable</td><td>Yes ✅</td><td>No ❌</td></tr>
+<tr><td>Speed</td><td>Slow</td><td>Fast ⚡</td></tr>
+<tr><td>Use</td><td>Web, Email</td><td>Video, Games</td></tr>
+</table>
+</div>
+<div class="card"><h2>IP Address Checker</h2><input id="ipInput" placeholder="Enter IP - Eg: 192.168.1.1" style="width:100%;padding:12px;border-radius:12px;border:1px solid #ddd;margin-bottom:10px;"><button class="btn" onclick="checkIP()">Check Class</button><p id="ipResult" style="margin-top:10px;font-weight:bold;"></p></div>
+</div>
+<script>
+let layers=[
+{name:"7. Application",detail:"User interface - HTTP, FTP, DNS"},
+{name:"6. Presentation",detail:"Data format, Encryption - SSL, JPEG"},
+{name:"5. Session",detail:"Connection start/end - Session management"},
+{name:"4. Transport",detail:"Reliable delivery - TCP, UDP"},
+{name:"3. Network",detail:"Routing - IP, Router"},
+{name:"2. Data Link",detail:"MAC Address - Switch, Ethernet"},
+{name:"1. Physical",detail:"Cables, Signals - Hub, Cables"}
+];
+document.getElementById('osiList').innerHTML=layers.map((l,i)=>`<div class="layer" onclick="showLayer(${i})"><b>${l.name}</b></div>`).join('');
+function showLayer(i){document.getElementById('osiDetail').innerText=layers[i].name+" : "+layers[i].detail;}
+function checkIP(){let ip=document.getElementById('ipInput').value;if(!ip){alert('Enter IP');return;}let f=parseInt(ip.split('.')[0]);let cls=f<128?'Class A':f<192?'Class B':f<224?'Class C':'Class D/E';document.getElementById('ipResult').innerText='IP '+ip+' is '+cls;}
+</script>
+</body>
+</html>
